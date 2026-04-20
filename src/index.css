@@ -23,7 +23,8 @@
 
 .heading-stylized {
   font-family: var(--font-accent);
-  line-height: 0.9;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 .card-shadow {

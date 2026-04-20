@@ -34,6 +34,7 @@ import {
   MENU_ITEMS, 
   SOCIAL_GRID, 
   BRAND_INFO, 
+  STORY_V2,
   SERVICES, 
   MENU_CATEGORIES,
   TESTIMONIALS,
@@ -45,11 +46,11 @@ import {
 
 const SectionHeader = ({ subtitle, title, light = false }: { subtitle: string, title: string, light?: boolean }) => (
   <div className="mb-16">
-    <span className={`${light ? 'text-food-yellow' : 'text-food-mauve'} font-black uppercase text-xs tracking-[0.3em] mb-4 block`}>
+    <span className={`${light ? 'text-food-yellow' : 'text-food-mauve'} font-black uppercase text-[10px] sm:text-xs tracking-[0.4em] mb-4 block`}>
       {subtitle}
     </span>
     <h2 
-      className={`heading-stylized text-7xl md:text-8xl lg:text-9xl leading-[0.8] ${light ? 'text-white' : 'text-food-dark'}`}
+      className={`heading-stylized text-7xl md:text-8xl lg:text-9xl leading-[0.9] pb-4 ${light ? 'text-white' : 'text-food-dark'}`}
       dangerouslySetInnerHTML={{ __html: title }}
     />
   </div>
@@ -82,7 +83,7 @@ const Hero = ({ setPage }: { setPage: (p: string) => void }) => {
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="heading-stylized text-[clamp(50px,10vw,140px)] text-white leading-[0.8] mb-8"
+            className="heading-stylized text-[clamp(50px,10vw,140px)] text-white leading-[1.1] mb-8"
           >
             Get Taste Of<br/>
             <span className="text-food-yellow drop-shadow-[0_10px_30px_rgba(255,206,0,0.4)]">SWEETS</span><br/>
@@ -428,37 +429,66 @@ const DailyView = () => (
 // --- Page: Story (About) ---
 
 const StoryView = () => (
-  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pt-32 pb-20 bg-food-cream text-food-dark min-h-screen overflow-hidden">
+  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pt-32 pb-20 bg-food-cream text-food-dark min-h-screen">
     <div className="container mx-auto px-6">
-      <SectionHeader subtitle="Since 1998" title="Our<br/>Heritage" />
-      <div className="grid lg:grid-cols-2 gap-20 items-center mt-20">
-        <div className="relative">
-          <div className="aspect-[4/5] rounded-[60px] overflow-hidden shadow-2xl skew-x-1 border-[12px] border-white">
-            <img src="https://images.unsplash.com/photo-1577106217670-cc34129eeffc?auto=format&fit=crop&w=1200&q=80" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" alt="Shri Gautam Ghosh" referrerPolicy="no-referrer" />
+      <SectionHeader subtitle="Since 1997" title="Our<br/>Heritage" />
+      
+      <div className="space-y-32 mt-20">
+        {STORY_V2.map((item, index) => (
+          <div key={item.id} className={`grid lg:grid-cols-2 gap-20 items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+            <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
+              {item.subtitle && (
+                <span className="text-food-mauve font-black uppercase text-xs tracking-[0.3em] mb-4 block">
+                  {item.subtitle}
+                </span>
+              )}
+              <h3 className="heading-stylized text-6xl mb-8 leading-tight">{item.title}</h3>
+              <p className="text-food-dark/70 text-lg font-medium leading-relaxed whitespace-pre-line">
+                {item.content}
+              </p>
+            </div>
+            
+            {item.image ? (
+              <div className={`relative ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <div className="aspect-[4/5] rounded-[60px] overflow-hidden shadow-2xl border-[12px] border-white skew-x-1">
+                  <img 
+                    src={item.image} 
+                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" 
+                    alt={item.title} 
+                    referrerPolicy="no-referrer" 
+                  />
+                </div>
+                {index === 0 && (
+                  <div className="absolute -bottom-10 -right-10 bg-food-yellow p-10 rounded-[40px] shadow-2xl max-w-xs rotate-6">
+                    <p className="font-serif italic text-xl mb-2 leading-tight">"{BRAND_INFO.mission}"</p>
+                    <p className="text-xs font-black uppercase tracking-widest text-food-mauve">— Shri Gautam Ghosh</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className={`p-16 border-2 border-dashed border-food-mauve/20 rounded-[60px] flex items-center justify-center bg-white/50 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <div className="text-center">
+                  <div className="size-20 bg-food-mauve/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span className="text-food-mauve font-black text-2xl">0{index + 1}</span>
+                  </div>
+                  <p className="text-food-mauve font-black uppercase text-xs tracking-widest leading-relaxed">
+                    Excellence In<br/>Every Grain
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
-          <div className="absolute -bottom-10 -right-10 bg-food-yellow p-10 rounded-[40px] shadow-2xl max-w-xs rotate-6">
-             <p className="font-serif italic text-2xl mb-4 leading-tight">"{BRAND_INFO.mission}"</p>
-             <p className="text-xs font-black uppercase tracking-widest text-food-mauve">— Shri Gautam Ghosh, Founder</p>
-          </div>
-        </div>
+        ))}
+      </div>
 
-        <div>
-          <h3 className="heading-stylized text-7xl mb-8 leading-tight">{BRAND_INFO.storyTitle}</h3>
-          <p className="text-food-dark/60 text-lg font-medium leading-relaxed mb-10 max-w-lg">
-            {BRAND_INFO.storyLong}
-          </p>
-          <div className="grid grid-cols-2 gap-8 mb-12">
-            <div className="border-l-4 border-food-yellow pl-6">
-              <p className="text-4xl font-display font-black mb-1 tracking-tight">25+</p>
-              <p className="text-xs font-black uppercase text-food-mauve tracking-widest">Years of Passion</p>
-            </div>
-            <div className="border-l-4 border-food-yellow pl-6">
-              <p className="text-4xl font-display font-black mb-1 tracking-tight">15</p>
-              <p className="text-xs font-black uppercase text-food-mauve tracking-widest">Outlets in Kolkata</p>
-            </div>
-          </div>
-          <Button>Join our Journey</Button>
-        </div>
+      <div className="mt-32 p-16 bg-food-yellow rounded-[60px] text-food-dark text-center shadow-2xl">
+        <h4 className="heading-stylized text-5xl mb-6">Join our Journey</h4>
+        <p className="max-w-2xl mx-auto font-black uppercase text-xs tracking-widest leading-relaxed opacity-80 mb-10">
+          From a humble 150sqft shop to a household name across Kolkata, our story is just beginning.
+        </p>
+        <button className="bg-food-dark text-white px-12 py-4 rounded-full font-black text-xs uppercase tracking-widest hover:scale-105 transition-transform shadow-xl">
+          Contact Us
+        </button>
       </div>
     </div>
   </motion.div>
@@ -529,6 +559,7 @@ const BlogView = () => (
 
 const Navbar = ({ activePage, setPage }: { activePage: string, setPage: (p: string) => void }) => {
   const [scrolled, setScrolled] = useState(false);
+  const isLightPage = ['menu', 'story', 'blog'].includes(activePage);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -536,8 +567,18 @@ const Navbar = ({ activePage, setPage }: { activePage: string, setPage: (p: stri
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navClasses = scrolled 
+    ? 'bg-food-dark/95 backdrop-blur-xl border-b border-white/5 py-4 shadow-2xl' 
+    : isLightPage 
+      ? 'bg-food-cream/80 backdrop-blur-md py-6' 
+      : 'py-6';
+
+  const textColor = (scrolled || !isLightPage) ? 'text-white' : 'text-food-dark';
+  const subTextColor = (scrolled || !isLightPage) ? 'text-white/60' : 'text-food-dark/60';
+  const hoverBg = (scrolled || !isLightPage) ? 'hover:bg-white/5' : 'hover:bg-food-dark/5';
+
   return (
-    <nav className={`fixed top-0 w-full z-50 px-6 py-6 transition-all duration-500 ${scrolled ? 'bg-food-dark/95 backdrop-blur-xl border-b border-white/5 py-4 shadow-2xl' : ''}`}>
+    <nav className={`fixed top-0 w-full z-50 px-6 transition-all duration-500 ${navClasses}`}>
       <div className="container mx-auto flex items-center justify-between">
         <div 
           onClick={() => setPage('home')}
@@ -546,18 +587,20 @@ const Navbar = ({ activePage, setPage }: { activePage: string, setPage: (p: stri
           <div className="bg-food-yellow rounded-2xl p-2.5 text-food-dark group-hover:rotate-[360deg] transition-transform duration-700">
             <ChefHat size={28} strokeWidth={3} />
           </div>
-          <span className={`font-display font-black text-2xl tracking-tighter uppercase leading-[1] ${scrolled || activePage !== 'home' ? 'text-white' : 'text-white'}`}>
+          <span className={`font-display font-black text-2xl tracking-tighter uppercase leading-[1] ${textColor}`}>
             KAMDHENU<br/><span className="text-food-yellow">SWEETS</span>
           </span>
         </div>
 
-        <div className="hidden lg:flex items-center gap-2 bg-white/5 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/10 shadow-sm">
+        <div className={`hidden lg:flex items-center gap-2 px-6 py-2.5 rounded-full border shadow-sm transition-colors ${
+          (scrolled || !isLightPage) ? 'bg-white/5 border-white/10' : 'bg-food-dark/5 border-food-dark/10'
+        }`}>
           {NAV_LINKS.map((link) => (
             <button 
               key={link.id} 
               onClick={() => setPage(link.id)}
               className={`px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
-                activePage === link.id ? 'bg-food-yellow text-food-dark shadow-md' : 'text-white/60 hover:text-white hover:bg-white/5'
+                activePage === link.id ? 'bg-food-yellow text-food-dark shadow-md' : `${subTextColor} hover:text-current ${hoverBg}`
               }`}
             >
               {link.name}
@@ -566,7 +609,9 @@ const Navbar = ({ activePage, setPage }: { activePage: string, setPage: (p: stri
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="text-white p-2.5 hover:bg-white/10 rounded-full cursor-pointer transition-colors backdrop-blur-md bg-white/5 lg:bg-transparent">
+          <div className={`p-2.5 rounded-full cursor-pointer transition-colors backdrop-blur-md lg:bg-transparent ${
+            (scrolled || !isLightPage) ? 'text-white bg-white/5' : 'text-food-dark bg-food-dark/5'
+          }`}>
             <Search size={20} />
           </div>
           <button className="bg-food-yellow text-food-dark px-8 py-3 rounded-full font-black text-xs uppercase tracking-widest hover:scale-105 transition-transform flex items-center gap-2.5 shadow-lg group">

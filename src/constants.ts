@@ -20,6 +20,38 @@ export const BRAND_INFO = {
   email: "hello@kamdhenusweets.co.in",
 };
 
+export const STORY_V2 = [
+  {
+    id: 'inception',
+    subtitle: 'INCEPTION',
+    title: 'Redefining Bengali Sweets since 1997!',
+    content: "Established in the year 1997, Kamdhenu's Sweets started its journey in a humble 150sqft shop at Baghajatin in south Kolkata. Our founder Shri Gautam Ghosh began his journey with a vision to treat the people of Kolkata to the opulence of Bengali culture and tradition through the rich taste of Bengali sweets. Due to his commitment to the rich quality and authentic taste, people started to frequent his shop and soon became Kamdhenu's patrons.\n\nWithin the next three years, he felt it necessary to expand his endeavour to his second shop at Baghajatin More which is now the flagship store of our brand. After this expansion there was no turning back, by 2010 we had 8 outlets at various locations in Kolkata. \n\nPresently, we have 15 outlets in Kolkata, serving thousands of people of various cultures to the authentic beauty of Bengali sweet culture and heritage.",
+    image: "https://kamdhenusweets.co.in/wp-content/uploads/2024/06/imahhss.jpg", // Hand-pulled rickshaw photo
+  },
+  {
+    id: 'craft',
+    title: 'Recreating the magic of Kachapak',
+    content: "We are known for our craftsmanship in the making of authentic bengali kachapak mishti. The art of creating these soft delicate sandesh needs decades of experience and expertise.",
+    image: "https://c.ndtvimg.com/2025-08/1222o4nk_food_295x200_08_August_25.jpg", // Authentic Indian Sweets from NDTV
+  },
+  {
+    id: 'diversity',
+    title: 'Diversity that is bound to delight',
+    content: "With a product repertoire of more than hundred, our box of mishti is a sweet harmony for your tastebuds. From scrumptious Gulab Jamun made from our homemade ghee to mouth-watering soft Rossogolla, we bring you the familiar feeling of every festivity and tradition through our offerings.",
+    image: "https://kamdhenusweets.co.in/wp-content/uploads/2024/06/retro-tram-hand-drawn-sketch-illustration_666729-988-1024x981.jpg", // Kolkata tram vibe
+  },
+  {
+    id: 'kitchen',
+    title: 'Kitchen',
+    content: "Our wide range of sweets and savouries are not only about its taste and recipe, but also about the ingredient used. Made from handpicked ingredients in a kitchen equipped with world class machineries and facilities, our products are passed through several quality control tests so that the product that reaches your plate is completely pure and hygienic. We take immense pride in building a state-of-the-art factory where most of our products are made without human touch.",
+  },
+  {
+    id: 'aim',
+    title: 'Our Aim',
+    content: "In the upcoming years we want to craft high-quality products with extended shelf life for a global reach.",
+  }
+];
+
 export const SERVICES = [
   {
     title: "Corporate Gifting",
