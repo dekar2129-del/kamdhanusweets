@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;700&family=Kalam:wght@700&family=Brawler:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", sans-serif;
+  --font-accent: "Kalam", cursive;
+  --font-serif: "Brawler", serif;
+  
+  --color-food-yellow: #ffce00;
+  --color-food-dark: #121212;
+  --color-food-cream: #fdfbf0;
+  --color-food-mauve: #7c626c;
+  --color-food-brown: #8c7c74;
+  --color-food-tan: #fbc65d;
+}
+
+@layer base {
+  body {
+    @apply bg-food-dark text-white antialiased font-sans transition-colors duration-300;
+  }
+}
+
+.heading-stylized {
+  font-family: var(--font-accent);
+  line-height: 0.9;
+}
+
+.card-shadow {
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
